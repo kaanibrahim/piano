@@ -14,14 +14,6 @@ const NOTES = [
     { file: "B", name: "B" },
 ];
 
-// Computer keys for each piano key, from the lowest C on screen upwards.
-// The bottom two rows play the first octave, the top two rows play the rest.
-const COMPUTER_KEYS = [
-    "KeyZ", "KeyS", "KeyX", "KeyD", "KeyC", "KeyV", "KeyG", "KeyB", "KeyH", "KeyN", "KeyJ", "KeyM",
-    "KeyQ", "Digit2", "KeyW", "Digit3", "KeyE", "KeyR", "Digit5", "KeyT", "Digit6", "KeyY", "Digit7", "KeyU",
-    "KeyI", "Digit9", "KeyO", "Digit0", "KeyP",
-];
-
 const piano = document.getElementById("piano");
 const noteText = document.getElementById("note");
 const rangeText = document.getElementById("range");
@@ -113,9 +105,8 @@ function drawPiano() {
             whiteKeys++;
         }
 
-        const letter = COMPUTER_KEYS[i].slice(-1);
         const label = note.flat ? note.name + "<br>" + note.flat : note.name + (note.name === "C" ? number : "");
-        key.innerHTML = `<span class="label"><kbd>${letter}</kbd><span>${label}</span></span>`;
+        key.innerHTML = `<span class="label">${label}</span>`;
 
         piano.appendChild(key);
         loadSound(key.dataset.note);
@@ -148,7 +139,7 @@ function fitToScreen() {
 
 // ---------- PLAYING ----------
 
-// What is holding each key down: a finger, the mouse or a computer key.
+// What is holding each key down: a finger or the mouse.
 const held = new Map();
 
 function press(holder, key) {
@@ -187,8 +178,6 @@ document.addEventListener("pointermove", (event) => {
 
 document.addEventListener("pointerup", (event) => release(event.pointerId));
 document.addEventListener("pointercancel", (event) => release(event.pointerId));
-// Stops a clicked key keeping the focus outline while you play with the keyboard.
-piano.addEventListener("mousedown", (event) => event.preventDefault());
 piano.addEventListener("contextmenu", (event) => event.preventDefault());
 
 // Enter, Space and screen readers send a click with no pointer behind it.
@@ -201,23 +190,18 @@ piano.addEventListener("click", (event) => {
     }, 150);
 });
 
-// Computer keyboard
-document.addEventListener("keydown", (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        if (!event.repeat) changeOctave(event.key === "ArrowLeft" ? -1 : 1);
-        return;
-    }
-    const key = piano.children[COMPUTER_KEYS.indexOf(event.code)];
-    if (key && !event.repeat) press(event.code, key);
-});
-
-document.addEventListener("keyup", (event) => release(event.code));
 window.addEventListener("blur", releaseAll);
 
-lowerButton.addEventListener("click", () => changeOctave(-1));
-higherButton.addEventListener("click", () => changeOctave(1));
+// Change octave as soon as a finger lands. Phones can drop the click when a tap
+// comes straight after a slide, so click is only used for Enter, Space and screen readers.
+[[lowerButton, -1], [higherButton, 1]].forEach(([button, step]) => {
+    button.addEventListener("pointerdown", (event) => {
+        if (event.button === 0) changeOctave(step);
+    });
+    button.addEventListener("click", (event) => {
+        if (event.detail === 0) changeOctave(step);
+    });
+});
 smallScreen.addEventListener("change", fitToScreen);
 
 fitToScreen();
