@@ -1,103 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Piano</title>
+    <meta name="description" content="A piano you can play with a mouse, a touchscreen or your computer keyboard." />
+    <meta name="theme-color" content="#0d5049" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230d5049' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fff' d='M2 0h13v28H2zM17 0h13v28H17z'/%3E%3Cpath fill='%2315191a' d='M10 0h12v18H10z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&display=swap" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- AUDIO FILES -->
-     <!-- 3 -->
-    <audio src="audio/A3.mp3" id="A3"></audio>
-    <audio src="audio/Bb3.mp3" id="Bb3"></audio>
-    <audio src="audio/B3.mp3" id="B3"></audio>
-    <!-- 4 -->
-    <audio src="audio/C4.mp3" id="C4"></audio>
-    <audio src="audio/Db4.mp3" id="Db4"></audio>
-    <audio src="audio/D4.mp3" id="D4"></audio>
-    <audio src="audio/Eb4.mp3" id="Eb4"></audio>
-    <audio src="audio/E4.mp3" id="E4"></audio>
-    <audio src="audio/F4.mp3" id="F4"></audio>
-    <audio src="audio/Gb4.mp3" id="Gb4"></audio>
-    <audio src="audio/G4.mp3" id="G4"></audio>
-    <audio src="audio/Ab4.mp3" id="Ab4"></audio>
-    <audio src="audio/A4.mp3" id="A4"></audio>
-    <audio src="audio/Bb4.mp3" id="Bb4"></audio>
-    <audio src="audio/B4.mp3" id="B4"></audio>
-    <!-- 5 -->
-    <audio src="audio/C5.mp3" id="C5"></audio>
-    <audio src="audio/Db5.mp3" id="Db5"></audio>
-    <audio src="audio/D5.mp3" id="D5"></audio>
-    <audio src="audio/Eb5.mp3" id="Eb5"></audio>
-    <audio src="audio/E5.mp3" id="E5"></audio>
-    <audio src="audio/F5.mp3" id="F5"></audio>
-    <audio src="audio/Gb5.mp3" id="Gb5"></audio>
-    <audio src="audio/G5.mp3" id="G5"></audio>
-    <audio src="audio/Ab5.mp3" id="Ab5"></audio>
-    <audio src="audio/A5.mp3" id="A5"></audio>
-    <audio src="audio/Bb5.mp3" id="Bb5"></audio>
-    <audio src="audio/B5.mp3" id="B5"></audio>
-
-    <!-- JAVASCRIPT -->
-    <script src="functions.js"></script>
-   
-    <!-- PIANO -->
-    <header><h1>Piano</h1></header>
     <main>
-    <div id="piano">
-        <!-- 3 -->
-        <div class="key-holder">
-        <div class="white-key" onClick="A3()">A</div>
-        <div class="black-key" onClick="Bb3()">A# Bb</div>
+        <!-- The keys are added by functions.js -->
+        <div id="piano" role="group" aria-label="Piano keys"></div>
+
+        <div id="panel">
+            <h1>Piano</h1>
+            <p id="note" aria-hidden="true"></p>
+            <div id="octaves">
+                <button type="button" id="lower">Lower</button>
+                <span id="range" aria-live="polite"></span>
+                <button type="button" id="higher">Higher</button>
+            </div>
+            <p id="help">Play with your computer keyboard: the letters are on the keys. The left and right arrows change octave.</p>
         </div>
-        <div class="white-key" onClick="B3()">B</div>
-        <!-- 4 -->
-        <div class="key-holder">
-        <div class="white-key" onClick="C4()">C </div>
-        <div class="black-key" onClick="Db4()">C# Db</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="D4()">D</div>
-        <div class="black-key" onClick="Eb4()">D# Eb</div>
-        </div>
-        <div class="white-key" onClick="E4()">E</div>
-        <div class="key-holder">
-        <div class="white-key" onClick="F4()">F</div>
-        <div class="black-key" onClick="Gb4()">F# Gb</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="G4()">G</div>
-        <div class="black-key" onClick="Ab4()">G# Ab</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="A4()">A</div>
-        <div class="black-key" onClick="Bb4()">A# Bb</div>
-        </div>
-        <div class="white-key" onClick="B4()">B</div>
-        <!-- 5 -->
-        <div class="key-holder">
-        <div class="white-key" onClick="C5()">C </div>
-        <div class="black-key" onClick="Db5()">C# Db</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="D5()">D</div>
-        <div class="black-key" onClick="Eb5()">D# Eb</div>
-        </div>
-        <div class="white-key" onClick="E5()">E</div>
-        <div class="key-holder">
-        <div class="white-key" onClick="F5()">F</div>
-        <div class="black-key" onClick="Gb5()">F# Gb</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="G5()">G</div>
-        <div class="black-key" onClick="Ab5()">G# Ab</div>
-        </div>
-        <div class="key-holder">
-        <div class="white-key" onClick="A5()">A</div>
-        <div class="black-key" onClick="Bb5()">A# Bb</div>
-        </div>
-        <div class="white-key" onClick="B5()">B</div>
-    </div>
     </main>
+
+    <script src="functions.js"></script>
 </body>
 </html>

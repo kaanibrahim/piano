@@ -2,67 +2,269 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: light;
+    --green: #0d5049;
+    --lip: #cfdcd8;
+    --pressed: #a9e5d6;
+    --edge: clamp(20px, 3.4vw, 56px);
+}
+
 body {
     margin: 0;
-}
-
-h1 {
-    text-align: center;
-}
-
-#piano {
-    display: flex;
-    flex-wrap: wrap;
-    width: 90vw;
-    margin: auto;
-}
-
-.key-holder {
-    display: flex;
-}
-
-.white-key {
-    width: 60px;
-    height: 200px;
-    background-color: white;
-    border: 1px solid black;
-    text-align: center;
-
-}
-
-.white-key:hover {
-    background-color: lightgray;
-    cursor: pointer;
-}
-
-.black-key {
-    width: 40px;
-    height: 120px;
-    background-color: black;
+    background-color: var(--green);
     color: white;
-    position: absolute;
-    margin-left: 40px;
-    z-index: 1;
-    text-align: center;
-}
-
-.black-key:hover {
-    background-color: darkgray;
-    cursor: pointer;
+    font: 17px/1.45 Gabarito, "Trebuchet MS", sans-serif;
 }
 
 main {
-    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
-footer {
-    bottom: 0;
-    width: 100%;
-    height: 30px;
-    position: fixed;
-    background-color: lightgray;
-    padding: 10px;
+/* ---------- KEYS ---------- */
+
+#piano {
+    --key-width: calc(100% / var(--white-keys));
+    position: relative;
+    display: flex;
+    flex: none;
+    height: clamp(190px, 60vh, 560px);
+    overflow: hidden;
+    /* Sliding a finger plays notes instead of scrolling the page */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.key {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.white-key {
+    flex: 1 1 0;
+    min-width: 0;
+    border: solid var(--green);
+    border-width: 0 1px;
+    border-radius: 0 0 10px 10px;
+    background-color: white;
+    box-shadow: inset 0 -18px var(--lip);
+    color: #17130f;
+    padding-bottom: 28px;
+}
+
+.black-key {
+    position: absolute;
+    top: 0;
+    left: calc(var(--key-width) * (var(--position) - 0.3));
+    width: calc(var(--key-width) * 0.6);
+    height: 61%;
+    border: solid #15191a;
+    border-width: 0 clamp(3px, 0.4vw, 7px) 16px;
+    border-radius: 0 0 6px 6px;
+    background-color: #333b3c;
+    box-shadow: 6px 0 rgb(10 38 35 / 25%);
+    color: white;
+    padding-bottom: 8px;
+}
+
+@media (hover: hover) {
+    .white-key:hover {
+        background-color: #eef5f3;
+    }
+
+    .black-key:hover {
+        background-color: #465152;
+    }
+}
+
+/* A pressed key tips away from you, so its front edge gets shorter */
+.white-key.pressed {
+    background-color: var(--pressed);
+    box-shadow: inset 0 -8px #7cc7b5;
+    padding-bottom: 20px;
+}
+
+.black-key.pressed {
+    background-color: #1d8576;
+    border-bottom-width: 9px;
+    box-shadow: 3px 0 rgb(10 38 35 / 25%);
+}
+
+.key:focus-visible {
+    outline: 4px solid #d92b2b;
+    outline-offset: -6px;
+}
+
+.label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.15;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.black-key .label {
+    font-size: clamp(12px, 1.1vw, 15px);
+}
+
+/* Computer key letters, only where there is likely to be a keyboard */
+kbd {
+    display: none;
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    min-width: 22px;
+    border: 1px solid;
+    border-radius: 4px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+#help {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    kbd,
+    #help {
+        display: block;
+    }
+}
+
+/* ---------- PANEL ---------- */
+
+#panel {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    align-items: center;
+    gap: 16px clamp(12px, 3vw, 32px);
+    padding: clamp(16px, 3vh, 36px) var(--edge) max(clamp(16px, 3vh, 36px), env(safe-area-inset-bottom));
+}
+
+h1,
+p {
+    margin: 0;
+}
+
+h1,
+#note {
+    font-size: clamp(44px, 8vw, 112px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+#note {
+    min-height: 1em;
+    color: var(--pressed);
+    text-align: right;
+    white-space: nowrap;
+}
+
+#help {
+    grid-area: 2 / 1;
+    max-width: 34em;
+}
+
+#octaves {
+    grid-area: 2 / 2;
+    justify-self: end;
     display: flex;
     align-items: center;
+    gap: 16px;
+}
 
+#range {
+    min-width: 5.5em;
+    text-align: center;
+}
+
+#octaves button {
+    min-width: 96px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 0 0 10px 10px;
+    background-color: white;
+    box-shadow: inset 0 -6px var(--lip);
+    color: #17130f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#octaves button:active {
+    background-color: var(--pressed);
+    box-shadow: inset 0 -3px #7cc7b5;
+}
+
+#octaves button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+#octaves button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+@media (max-width: 599px) {
+    #piano {
+        height: clamp(240px, 58vh, 480px);
+    }
+
+    #octaves {
+        grid-area: auto / 1 / auto / -1;
+        justify-self: stretch;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    #octaves button {
+        min-width: 80px;
+        padding: 0 12px;
+    }
+
+    #help {
+        grid-area: auto / 1 / auto / -1;
+    }
+}
+
+/* Phones held sideways */
+@media (max-height: 480px) and (min-width: 600px) {
+    h1,
+    #note {
+        font-size: 36px;
+    }
+
+    #panel {
+        grid-template-columns: 1fr auto auto;
+        align-content: center;
+    }
+
+    #octaves {
+        grid-area: 1 / 3;
+    }
+
+    #help {
+        grid-column: 1 / -1;
+    }
 }
